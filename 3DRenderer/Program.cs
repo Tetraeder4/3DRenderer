@@ -9,15 +9,13 @@ class Program
         // set up scene
         
         // cube1
-        RenderObject testObject1 = RenderObjectBuilder.Build("assets/models/suzane.obj");
-        testObject1.Position = new Vector3(0, 0, 4);
-        testObject1.Shader = new MonochormeDepthShader();
-        Globals.MainScene.Objects.Add(testObject1);
-        
+        RenderObject testObject1 = RenderObjectBuilder.Build("assets/models/suzane.obj", new NormalShader(), new Vector3(0, 0, 4));
         testObject1.Update = deltaTime =>
         {
             testObject1.Rotation += new Vector3(deltaTime / 3, deltaTime, deltaTime / 2);
         };
+        
+        Globals.MainScene.Objects.Add(testObject1);
         
         //launch viewer
         var viewer = new RenderTargetViewer<Vector3>(Globals.MainRenderTarget);

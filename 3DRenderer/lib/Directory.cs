@@ -21,9 +21,9 @@ public static class Directory
         }
     }
     
-    public static string GetTestFileContentFromName(string filename)
+    public static string GetFileContentFromPath(string relativePath)
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "../../../../", filename);
+        string path = Path.Combine(AppContext.BaseDirectory, "../../../../", relativePath);
         string content = File.ReadAllText(path);
         return content;
     }

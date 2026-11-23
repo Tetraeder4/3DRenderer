@@ -1,30 +1,43 @@
-﻿using System.Collections.Specialized;
+﻿using _3DRenderer.shading;
 using Mesh = _3DRenderer.structure.Mesh;
+using Shader = Raylib_cs.Shader;
 
 namespace _3DRenderer;
 
 public static class RenderObjectBuilder
 {
-    public static RenderObject Build(string filename)
-    {
-        return Build(filename, Vector3.Zero, Vector3.Zero , Vector3.One);
-    }
     
-    public static RenderObject Build(string filename, Vector3 position, Vector3 rotation, Vector3 scale)
+    public static RenderObject Build(string modelPath, shading.Shader? shader = null, Vector3? position = null, Vector3? rotation = null, Vector3? scale = null)
     {
-        string objString = lib.Directory.GetTestFileContentFromName(filename);
-        RenderObject renderObject = new RenderObject(CreateMeshFromObjString(objString), filename.Split("/").Last());
+        string[] lines = SplitByLine(lib.Directory.GetFileContentFromPath(modelPath));
+        for (var i = 0; i < lines.Length; i++)
+            lines[i] = lines[i].Trim();
+
+        shader ??= new RandomTriangleColorShader();
+        RenderObject renderObject = new RenderObject(CreateMeshFromObjLines(lines), modelPath.Split("/").Last(), shader);
         
-        renderObject.Position = position;
-        renderObject.Rotation = rotation;
-        renderObject.Scale = scale;
+        renderObject.Position = position ?? Vector3.Zero;
+        renderObject.Rotation = rotation ?? Vector3.Zero;
+        renderObject.Scale = scale ?? Vector3.One;
         
         return renderObject;
     }
 
-
+    public static bool ObjLinesIncludeMtl(string[] lines, out string? mtlPath)
+    {
+        mtlPath = null;
+        foreach (string line in lines)
+        {
+            if (line.StartsWith("mtllib "))
+            {
+                mtlPath = line.Split(' ', StringSplitOptions.RemoveEmptyEntries)[1];
+                return true;
+            }
+        }
+        return false;
+    }
     
-    public static Mesh CreateMeshFromObjString(string objString)
+    public static Mesh CreateMeshFromObjLines(string[] objLines)
     {
         List<Vector3> allPositions = new();
         List<Vector3> allNormals = new();
@@ -36,9 +49,8 @@ public static class RenderObjectBuilder
         Dictionary<(int position, int texCoord, int normal), int> vertexMap = new();
         
 
-        foreach (string lineRaw in SplitByLine(objString))
+        foreach (string line in objLines)
         {
-            string line = lineRaw.Trim();
             if (line.StartsWith("v "))
             {
                 string[] components = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
