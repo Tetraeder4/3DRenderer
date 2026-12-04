@@ -27,7 +27,8 @@ public static class SceneTransforms
 
             Matrix4x4 model = renderObject.GetModelMatrix();
             Matrix4x4 mvp = Matrices.ConstructMvpMatrix(model, view, projection);
-            Matrix4x4 normalMatrix = Matrices.ConstructNormalMatrix(model, view);
+            Matrix4x4 normalMatrix = Matrices.ConstructNormalMatrix(model, Matrix4x4.Identity); 
+            // using Matrices.ConstructNormalMatrix(model, view) would result in viewspace normals
 
             for (int i = 0; i < source.Length; i++)
             {
