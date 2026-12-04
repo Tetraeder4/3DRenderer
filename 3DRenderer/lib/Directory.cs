@@ -24,7 +24,14 @@ public static class Directory
     public static string GetFileContentFromPath(string relativePath)
     {
         string path = Path.Combine(AppContext.BaseDirectory, "../../../../", relativePath);
-        string content = File.ReadAllText(path);
-        return content;
+        return File.ReadAllText(path);
     }
+    
+    public static byte[] GetFileBytesFromPath(string relativePath)
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "../../../../", relativePath);
+        return File.ReadAllBytes(path);
+    }
+    
+    
 }
