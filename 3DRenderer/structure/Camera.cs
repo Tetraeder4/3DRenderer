@@ -15,6 +15,8 @@ public class Camera
     
     public float OrthographicHeight { get; set; }
     
+    public bool IsBeingControled { get; set; }
+    
     
     public Camera()
     {
@@ -25,27 +27,35 @@ public class Camera
         AspectRatio = 16.0f / 9.0f;
         NearPlane = 0.1f;
         FarPlane = 100.0f;
+        FieldOfView = MathF.PI / 4; //45deg in rad
         
         OrthographicHeight = 5.0f;
-        
-        FieldOfView = MathF.PI / 4; //45deg in rad
+        IsBeingControled = false;
     }
 
     public void Update(float deltaTime)
     {
-        int forward = Raylib.IsKeyDown(KeyboardKey.W) ? 1 : 0;
-        int back    = Raylib.IsKeyDown(KeyboardKey.S) ? 1 : 0;
-        int left    = Raylib.IsKeyDown(KeyboardKey.A) ? 1 : 0;
-        int right   = Raylib.IsKeyDown(KeyboardKey.D) ? 1 : 0;
-        int up      = Raylib.IsKeyDown(KeyboardKey.Space) || Raylib.IsKeyDown(KeyboardKey.Q) ? 1 : 0;
-        int down    = Raylib.IsKeyDown(KeyboardKey.LeftShift) || Raylib.IsKeyDown(KeyboardKey.E) ? 1 : 0;
-        
-        Vector3 direction = new Vector3(forward - back, left - right, up - down);
-        Move(direction, deltaTime);
+        if (IsBeingControled)
+        {
+            Move(deltaTime);
+            Rotate(Raylib.GetMouseDelta());
+        }
     }
 
-    public void Move(Vector3 relativeDirection, float deltaTime, float speed = 1f)
+    public void Move(float deltaTime, float speed = 1f)
     {
+        int inputForward = Raylib.IsKeyDown(KeyboardKey.W) ? 1 : 0;
+        int inputBack    = Raylib.IsKeyDown(KeyboardKey.S) ? 1 : 0;
+        int inputLeft    = Raylib.IsKeyDown(KeyboardKey.A) ? 1 : 0;
+        int inputRight   = Raylib.IsKeyDown(KeyboardKey.D) ? 1 : 0;
+        int inputUp      = Raylib.IsKeyDown(KeyboardKey.Space) || Raylib.IsKeyDown(KeyboardKey.Q) ? 1 : 0;
+        int inputDown    = Raylib.IsKeyDown(KeyboardKey.LeftShift) || Raylib.IsKeyDown(KeyboardKey.E) ? 1 : 0;
+        
+        Vector3 relativeDirection = new Vector3(
+            inputForward - inputBack, 
+            inputLeft - inputRight, 
+            inputUp - inputDown);
+        
         Matrix4x4 rotationMatrix = Matrix4x4.CreateFromYawPitchRoll(Rotation.Y, Rotation.X, Rotation.Z);
         Vector3 up = CameraUp;
         Vector3 forward = Vector3.Transform(Vector3.UnitZ, rotationMatrix);
@@ -60,6 +70,18 @@ public class Camera
         {
             Position += Vector3.Normalize(direction) * speed * deltaTime;
         }
+    }
+
+    public void Rotate(Vector2 mouseDelta, float sensitivity = 0.0025f)
+    {
+        Vector3 rotation = Rotation;
+        mouseDelta *= sensitivity;
+        
+        rotation.X += mouseDelta.Y;
+        rotation.Y -= mouseDelta.X;
+        rotation.X = Math.Clamp(rotation.X, -89, 89);
+        
+        Rotation = rotation;
     }
 
     public Matrix4x4 GetPerspectiveProjectionMatrix()

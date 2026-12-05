@@ -14,10 +14,10 @@ class Program
             new LitTextureShader(Texture.FromFile("assets/textures/default.png")),
             new Vector3(0, 0, 4));
 
-        testObject1.Update = deltaTime =>
-        {
-            testObject1.Rotation += new Vector3(deltaTime / 3, deltaTime, deltaTime / 2);
-        };
+        //testObject1.Update = deltaTime =>
+        //{
+        //    testObject1.Rotation += new Vector3(deltaTime / 3, deltaTime, deltaTime / 2);
+        //};
         
         Globals.MainScene.Objects.Add(testObject1);
         

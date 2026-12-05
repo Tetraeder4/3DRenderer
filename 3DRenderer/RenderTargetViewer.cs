@@ -81,11 +81,32 @@ public class RenderTargetViewer<T>
             DrawControlPanel(viewportWidth, currentScreenHeight);
             DrawDebugInformation(20, 20, 16);
 
+            HandleCamera(viewportWidth, currentScreenHeight);
+            
             Raylib.EndDrawing();
         }
 
         Raylib.UnloadTexture(_texture);
         Raylib.CloseWindow();
+    }
+
+    private void HandleCamera(int viewportWidth, int screenHeight)
+    {
+        if (Raylib.IsMouseButtonPressed(MouseButton.Left) || Raylib.IsMouseButtonPressed(MouseButton.Right))
+        {
+            Rectangle rect = new Rectangle(0, 0, viewportWidth, screenHeight);
+            Vector2 mousePos = Raylib.GetMousePosition();
+            if (Raylib.CheckCollisionPointRec(mousePos, rect))
+            {
+                Raylib.DisableCursor();
+                Globals.MainScene.Camera.IsBeingControled = true;
+            }
+        }
+        if (Raylib.IsMouseButtonReleased(MouseButton.Left) || Raylib.IsMouseButtonReleased(MouseButton.Right))
+        {
+            Raylib.EnableCursor();
+            Globals.MainScene.Camera.IsBeingControled = false;
+        }
     }
 
     private void DrawControlPanel(int viewportWidth, int screenHeight)
