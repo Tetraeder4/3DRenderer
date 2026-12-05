@@ -10,8 +10,8 @@ public class RenderTargetViewer<T>
 
     private string _widthText;
     private string _heightText;
-    private bool _editingWidth;   // = false;
-    private bool _editingHeight;  // = false;
+    private bool _editingWidth;   //false
+    private bool _editingHeight;  //false
 
     private float _viewportScale = 1.0f;
 
@@ -174,12 +174,12 @@ public class RenderTargetViewer<T>
 
     private string DrawTextBox(int x, int y, int width, int height, string text, ref bool isActive, ref bool otherActive)
     {
-        Rectangle rect = new Rectangle(x, y, width, height);
-        Vector2 mousePos = Raylib.GetMousePosition();
+        Rectangle rectangle = new Rectangle(x, y, width, height);
+        Vector2 mousePosition = Raylib.GetMousePosition();
 
         if (Raylib.IsMouseButtonPressed(MouseButton.Left))
         {
-            if (Raylib.CheckCollisionPointRec(mousePos, rect))
+            if (Raylib.CheckCollisionPointRec(mousePosition, rectangle))
             {
                 isActive = true;
                 otherActive = false;
@@ -215,8 +215,8 @@ public class RenderTargetViewer<T>
         }
 
         Color boxColor = isActive ? Color.RayWhite : Color.LightGray;
-        Raylib.DrawRectangleRec(rect, boxColor);
-        Raylib.DrawRectangleLinesEx(rect, isActive ? 2 : 1, isActive ? Color.Blue : Color.Black);
+        Raylib.DrawRectangleRec(rectangle, boxColor);
+        Raylib.DrawRectangleLinesEx(rectangle, isActive ? 2 : 1, isActive ? Color.Blue : Color.Black);
         
         string displayText = text + (isActive && ((int)(Raylib.GetTime() * 2) % 2 == 0) ? "|" : "");
         Raylib.DrawText(displayText, x + 8, y + (height - 16) / 2, 16, Color.Black);
@@ -226,13 +226,12 @@ public class RenderTargetViewer<T>
 
     private bool DrawButton(string text, int x, int y, int width, int height)
     {
-        Rectangle rect = new Rectangle(x, y, width, height);
-        Vector2 mousePos = Raylib.GetMousePosition();
-        bool isHovered = Raylib.CheckCollisionPointRec(mousePos, rect);
+        Rectangle rectangle = new Rectangle(x, y, width, height);
+        bool isHovered = Raylib.CheckCollisionPointRec(Raylib.GetMousePosition(), rectangle);
 
-        Color btnColor = isHovered ? new Color(150, 150, 150, 255) : Color.DarkGray;
-        Raylib.DrawRectangleRec(rect, btnColor);
-        Raylib.DrawRectangleLinesEx(rect, 2, Color.Black);
+        Color butonColor = isHovered ? new Color(150, 150, 150, 255) : Color.DarkGray;
+        Raylib.DrawRectangleRec(rectangle, butonColor);
+        Raylib.DrawRectangleLinesEx(rectangle, 2, Color.Black);
 
         int textWidth = Raylib.MeasureText(text, 16);
         Raylib.DrawText(text, x + (width - textWidth) / 2, y + (height - 16) / 2, 16, Color.White);
@@ -242,40 +241,40 @@ public class RenderTargetViewer<T>
 
     private float DrawSlider(int x, int y, int width, int height, float value, float min, float max)
     {
-        Rectangle trackRect = new Rectangle(x, y, width, height);
-        Vector2 mousePos = Raylib.GetMousePosition();
+        Rectangle trackRectangle = new Rectangle(x, y, width, height);
+        Vector2 mousePosition = Raylib.GetMousePosition();
 
-        if (Raylib.IsMouseButtonDown(MouseButton.Left) && Raylib.CheckCollisionPointRec(mousePos, trackRect))
+        if (Raylib.IsMouseButtonDown(MouseButton.Left) && Raylib.CheckCollisionPointRec(mousePosition, trackRectangle))
         {
-            float clampX = Math.Clamp(mousePos.X - x, 0f, width);
+            float clampX = Math.Clamp(mousePosition.X - x, 0f, width);
             value = min + (clampX / width) * (max - min);
         }
 
-        Raylib.DrawRectangleRec(trackRect, Color.DarkGray);
-        Raylib.DrawRectangleLinesEx(trackRect, 1, Color.Black);
+        Raylib.DrawRectangleRec(trackRectangle, Color.DarkGray);
+        Raylib.DrawRectangleLinesEx(trackRectangle, 1, Color.Black);
 
         float handleNormalized = (value - min) / (max - min);
         int handleX = x + (int)(handleNormalized * width);
-        Rectangle handleRect = new Rectangle(handleX - 5, y - 2, 15, height + 4);
+        Rectangle handleRectangle = new Rectangle(handleX - 5, y - 2, 15, height + 4);
 
-        bool isHandleHovered = Raylib.CheckCollisionPointRec(mousePos, handleRect);
-        Raylib.DrawRectangleRec(handleRect, isHandleHovered ? Color.White : Color.LightGray);
-        Raylib.DrawRectangleLinesEx(handleRect, 1, Color.Black);
+        bool isHandleHovered = Raylib.CheckCollisionPointRec(mousePosition, handleRectangle);
+        Raylib.DrawRectangleRec(handleRectangle, isHandleHovered ? Color.White : Color.LightGray);
+        Raylib.DrawRectangleLinesEx(handleRectangle, 1, Color.Black);
 
         return value;
     }
 
     private void ApplyNewDimensions()
     {
-        if (int.TryParse(_widthText, out int w) && int.TryParse(_heightText, out int h))
+        if (int.TryParse(_widthText, out int width) && int.TryParse(_heightText, out int height))
         {
-            w = Math.Clamp(w, 10, 4096);
-            h = Math.Clamp(h, 10, 4096);
+            width = Math.Clamp(width, 10, 4096);
+            height = Math.Clamp(height, 10, 4096);
 
-            _widthText = w.ToString();
-            _heightText = h.ToString();
+            _widthText = width.ToString();
+            _heightText = height.ToString();
 
-            ResizeTarget(w, h);
+            ResizeTarget(width, height);
         }
     }
 
@@ -290,9 +289,9 @@ public class RenderTargetViewer<T>
 
     private void RecreateTexture()
     {
-        Image img = Raylib.GenImageColor(_target.Width, _target.Height, Color.Black);
-        _texture = Raylib.LoadTextureFromImage(img);
-        Raylib.UnloadImage(img);
+        Image image = Raylib.GenImageColor(_target.Width, _target.Height, Color.Black);
+        _texture = Raylib.LoadTextureFromImage(image);
+        Raylib.UnloadImage(image);
     }
 
     private void UpdatePixelBuffer()
