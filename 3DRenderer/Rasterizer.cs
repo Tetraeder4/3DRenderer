@@ -74,7 +74,7 @@ public static class Rasterizer
         //calculate normalized baricentric coordinates
         float totalArea = areaAbp + areaBcp + areaCap;
         
-        if (totalArea == 0)
+        if (totalArea == 0 || !float.IsFinite(totalArea))
         {
             barycentricCoords = Vector3.Zero;
             return false;

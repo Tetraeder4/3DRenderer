@@ -1,4 +1,6 @@
-﻿namespace _3DRenderer.structure;
+﻿using System.Runtime.CompilerServices;
+
+namespace _3DRenderer.structure;
 
 public class Camera
 {
@@ -29,7 +31,36 @@ public class Camera
         FieldOfView = MathF.PI / 4; //45deg in rad
     }
 
-    public void Update(float deltaTime) {}
+    public void Update(float deltaTime)
+    {
+        int forward = Raylib.IsKeyDown(KeyboardKey.W) ? 1 : 0;
+        int back    = Raylib.IsKeyDown(KeyboardKey.S) ? 1 : 0;
+        int left    = Raylib.IsKeyDown(KeyboardKey.A) ? 1 : 0;
+        int right   = Raylib.IsKeyDown(KeyboardKey.D) ? 1 : 0;
+        int up      = Raylib.IsKeyDown(KeyboardKey.Space) || Raylib.IsKeyDown(KeyboardKey.Q) ? 1 : 0;
+        int down    = Raylib.IsKeyDown(KeyboardKey.LeftShift) || Raylib.IsKeyDown(KeyboardKey.E) ? 1 : 0;
+        
+        Vector3 direction = new Vector3(forward - back, left - right, up - down);
+        Move(direction, deltaTime);
+    }
+
+    public void Move(Vector3 relativeDirection, float deltaTime, float speed = 1f)
+    {
+        Matrix4x4 rotationMatrix = Matrix4x4.CreateFromYawPitchRoll(Rotation.Y, Rotation.X, Rotation.Z);
+        Vector3 up = CameraUp;
+        Vector3 forward = Vector3.Transform(Vector3.UnitZ, rotationMatrix);
+        Vector3 sideward = Vector3.Cross(CameraUp, forward);
+        
+        Vector3 direction = 
+              relativeDirection.X * forward
+            + relativeDirection.Y * sideward
+            + relativeDirection.Z * up;
+        
+        if (direction != Vector3.Zero)
+        {
+            Position += Vector3.Normalize(direction) * speed * deltaTime;
+        }
+    }
 
     public Matrix4x4 GetPerspectiveProjectionMatrix()
     {
