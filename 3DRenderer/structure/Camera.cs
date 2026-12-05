@@ -27,7 +27,7 @@ public class Camera
         AspectRatio = 16.0f / 9.0f;
         NearPlane = 0.1f;
         FarPlane = 100.0f;
-        FieldOfView = MathF.PI / 4; //45deg in rad
+        FieldOfView = MathF.PI / 3f; //60 deg in rad
         
         OrthographicHeight = 5.0f;
         IsBeingControled = false;
@@ -42,7 +42,7 @@ public class Camera
         }
     }
 
-    public void Move(float deltaTime, float speed = 1f)
+    public void Move(float deltaTime, float speed = 3f)
     {
         int inputForward = Raylib.IsKeyDown(KeyboardKey.W) ? 1 : 0;
         int inputBack    = Raylib.IsKeyDown(KeyboardKey.S) ? 1 : 0;
@@ -79,7 +79,7 @@ public class Camera
         
         rotation.X += mouseDelta.Y;
         rotation.Y -= mouseDelta.X;
-        rotation.X = Math.Clamp(rotation.X, -89, 89);
+        rotation.X = Math.Clamp(rotation.X, -1.55f, 1.55f); // +-89 degree
         
         Rotation = rotation;
     }

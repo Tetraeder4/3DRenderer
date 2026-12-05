@@ -95,8 +95,7 @@ public class RenderTargetViewer<T>
         if (Raylib.IsMouseButtonPressed(MouseButton.Left) || Raylib.IsMouseButtonPressed(MouseButton.Right))
         {
             Rectangle rect = new Rectangle(0, 0, viewportWidth, screenHeight);
-            Vector2 mousePos = Raylib.GetMousePosition();
-            if (Raylib.CheckCollisionPointRec(mousePos, rect))
+            if (Raylib.CheckCollisionPointRec(Raylib.GetMousePosition(), rect))
             {
                 Raylib.DisableCursor();
                 Globals.MainScene.Camera.IsBeingControled = true;
