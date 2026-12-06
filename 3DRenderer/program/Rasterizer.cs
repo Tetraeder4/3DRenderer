@@ -12,7 +12,6 @@ public static class Rasterizer
         return target;
     }
 
-
     public static RenderTarget<Vector3> Rasterize(ClipScene clipScene, RenderTarget<Vector3> target)
     {
         foreach (ClipRenderObject renderObject in clipScene.Objects)
@@ -27,9 +26,19 @@ public static class Rasterizer
                 ScreenVertex screenB = SceneTransforms.ToScreenVertex(vertexB, target.Width, target.Height);
                 ScreenVertex screenC = SceneTransforms.ToScreenVertex(vertexC, target.Width, target.Height);
 
-                for (int y = 0; y < target.Height; y++)
+                int startX = (int)MathF.Floor(Min(screenA.Position.X, screenB.Position.X, screenC.Position.X));
+                int startY = (int)MathF.Floor(Min(screenA.Position.Y, screenB.Position.Y, screenC.Position.Y));
+                int endX = (int)MathF.Ceiling(Max(screenA.Position.X, screenB.Position.X, screenC.Position.X));
+                int endY = (int)MathF.Ceiling(Max(screenA.Position.Y, screenB.Position.Y, screenC.Position.Y));
+                
+                startX = Math.Max(startX, 0);
+                startY = Math.Max(startY, 0);
+                endX   = Math.Min(endX, target.Width);
+                endY   = Math.Min(endY, target.Height);
+
+                for (int y = startY; y < endY; y++)
                 {
-                    for (int x = 0; x < target.Width; x++)
+                    for (int x = startX; x < endX; x++)
                     {
                         if (PointInTriangle(screenA.Position, screenB.Position, screenC.Position, new Vector2(x, y),
                                 out Vector3 barycentricWeights))
@@ -60,6 +69,20 @@ public static class Rasterizer
         }
 
         return target;
+    }
+
+    private static float Min(float a, float b, float c)
+    {
+        if (a < b && a < c) return a;
+        if (b < c) return b;
+        return c;
+    }
+    
+    private static float Max(float a, float b, float c)
+    {
+        if (a > b && a > c) return a;
+        if (b > c) return b;
+        return c;
     }
     
     public static bool PointInTriangle(Vector2 a, Vector2 b, Vector2 c, Vector2 p, out Vector3 barycentricCoords)
