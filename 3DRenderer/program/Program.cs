@@ -8,8 +8,8 @@ class Program
         
         // cube1
         RenderObject testObject1 = RenderObjectBuilder.Build(
-            "assets/models/suzane.obj",
-            new LitTextureShader(Texture.FromFile("assets/textures/default.png")),
+            "assets/models/Pistol_Model.obj",
+            new LitTextureShader(Texture.FromFile("assets/textures/Pistol_Model.png")),
             new Vector3(0, 0, 4));
 
         //testObject1.Update = deltaTime =>

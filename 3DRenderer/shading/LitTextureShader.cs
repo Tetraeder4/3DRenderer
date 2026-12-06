@@ -12,7 +12,7 @@ public class LitTextureShader(Texture texture, Vector3? sunDirection = null) : S
         
         Vector3 pixelColor = texCoord is null ?
             new Vector3(1, 0, 1) : //magenta for missing texCoord
-            Texture.Sample(texCoord.Value.X, texCoord.Value.Y);
+            Texture.BilinearSample(texCoord.Value.X, texCoord.Value.Y);
 
         return pixelColor * brightness;
     }

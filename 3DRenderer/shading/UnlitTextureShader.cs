@@ -7,6 +7,6 @@ public class UnlitTextureShader(Texture texture) : Shader
     {
         return texCoord is null ?
             new Vector3(1, 0, 1) : //magenta for missing texCoord
-            Texture.Sample(texCoord.Value.X, texCoord.Value.Y);
+            Texture.NearestNeighborSample(texCoord.Value.X, texCoord.Value.Y);
     }
 }
