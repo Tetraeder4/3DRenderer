@@ -109,8 +109,11 @@ public class RenderTargetViewer<T>
         }
         if (Raylib.IsMouseButtonReleased(MouseButton.Left) || Raylib.IsMouseButtonReleased(MouseButton.Right))
         {
-            Raylib.EnableCursor();
-            Globals.MainScene.Camera.IsBeingControled = false;
+            if (Globals.MainScene.Camera.IsBeingControled)
+            {
+                Raylib.EnableCursor();
+                Globals.MainScene.Camera.IsBeingControled = false;
+            }
         }
     }
 
