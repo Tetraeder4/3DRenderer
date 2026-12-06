@@ -7,7 +7,7 @@ public static class Rasterizer
     {
         target.Clear();
         ClipScene clipScene = SceneTransforms.TransformToClipSpace(scene);
-        clipScene = Clipping.SutherlandHodgman(clipScene);
+        clipScene = SutherlandHodgman.ClipFrustum(clipScene);
         Rasterize(clipScene, target);
         return target;
     }

@@ -1,17 +1,17 @@
 ﻿namespace _3DRenderer.program;
 
-public static class Clipping
+public static class SutherlandHodgman
 {
-    public static ClipScene SutherlandHodgman(ClipScene clipScene)
+    public static ClipScene ClipFrustum(ClipScene clipScene)
     {
         List<Func<Vector4, float>> planes = new()
         {
-            p => p.Z,     // near
-            //p => p.W - p.Z,    // far
-            //p => p.X + p.W,    // left
-            //p => p.W - p.X,    // right
-            //p => p.Y + p.W,    // bottom
-            //p => p.W - p.Y,    // top
+            p => p.Z,       //near
+            p => p.W - p.Z, //far
+            p => p.X + p.W, //left
+            p => p.W - p.X, //right
+            p => p.Y + p.W, //bottom
+            p => p.W - p.Y, //top
         };
     
         List<ClipRenderObject> clippedObjects = new(clipScene.Objects.Length);
