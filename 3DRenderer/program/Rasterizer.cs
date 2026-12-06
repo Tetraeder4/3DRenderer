@@ -1,4 +1,4 @@
-﻿namespace _3DRenderer;
+﻿namespace _3DRenderer.program;
 
 
 public static class Rasterizer

@@ -1,6 +1,4 @@
-﻿using _3DRenderer.shading;
-
-namespace _3DRenderer;
+﻿namespace _3DRenderer.program;
 
 class Program
 {
