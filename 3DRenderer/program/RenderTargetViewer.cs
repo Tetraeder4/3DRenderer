@@ -28,14 +28,9 @@ public class RenderTargetViewer<T>
         _heightText = target.Height.ToString();
         _pixelBuffer = new Color[target.Width * target.Height];
 
-        if (typeof(T) == typeof(Vector3))
-        {
-            _updatePixelBuffer = UpdatePixelBufferVector3;
-        }
-        else
-        {
-            _updatePixelBuffer = UpdatePixelBufferGeneric;
-        }
+        _updatePixelBuffer = typeof(T) == typeof(Vector3) 
+            ? UpdatePixelBufferVector3
+            : UpdatePixelBufferGeneric;
     }
 
     public void Run()
