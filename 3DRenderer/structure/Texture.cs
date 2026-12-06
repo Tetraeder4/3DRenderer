@@ -21,19 +21,24 @@ public class Texture(Vector3[,] image)
     {
         u -= MathF.Floor(u); //wrapping
         v -= MathF.Floor(v);
-        
-        int right  = (int) MathF.Ceiling(u * (Width - 1));
-        int left   = (int) MathF.Floor  (u * (Width - 1));
-        int top    = (int) MathF.Ceiling(v * (Height - 1));
-        int bottom = (int) MathF.Floor  (v * (Height - 1));
 
-        return
-        Vector3.Lerp(
-            Vector3.Lerp(image[left, top],  image[left, bottom],  v - bottom),
-            Vector3.Lerp(image[right, top], image[right, bottom], v - bottom),
-            u - left
-        );
+        float x = u * (Width - 1);
+        float y = v * (Height - 1);
+
+        int left   = (int)MathF.Floor  (x);
+        int right  = (int)MathF.Ceiling(x);
+        int bottom = (int)MathF.Floor  (y);
+        int top    = (int)MathF.Ceiling(y);
+
+        float fx = x - left;
+        float fy = y - bottom;
+
+        Vector3 bottomRow = Vector3.Lerp(image[left, bottom], image[right, bottom], fx);
+        Vector3 topRow    = Vector3.Lerp(image[left, top],    image[right, top],    fx);
+
+        return Vector3.Lerp(bottomRow, topRow, fy);
     }
+
     
     public static Texture FromFile(string path)
     {
