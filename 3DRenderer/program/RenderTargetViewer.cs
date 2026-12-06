@@ -1,12 +1,14 @@
-﻿namespace _3DRenderer;
+﻿namespace _3DRenderer.program;
 
 public class RenderTargetViewer<T>
 {
     public Action<float>? Update { get; set; }
     
-    private RenderTarget<T> _target;
+    private readonly RenderTarget<T> _target;
     private Texture2D _texture;
     private Color[] _pixelBuffer;
+    
+    private readonly Action _updatePixelBuffer;
 
     private string _widthText;
     private string _heightText;
@@ -25,6 +27,15 @@ public class RenderTargetViewer<T>
         _widthText = target.Width.ToString();
         _heightText = target.Height.ToString();
         _pixelBuffer = new Color[target.Width * target.Height];
+
+        if (typeof(T) == typeof(Vector3))
+        {
+            _updatePixelBuffer = UpdatePixelBufferVector3;
+        }
+        else
+        {
+            _updatePixelBuffer = UpdatePixelBufferGeneric;
+        }
     }
 
     public void Run()
@@ -43,7 +54,7 @@ public class RenderTargetViewer<T>
             float deltaTime = Raylib.GetFrameTime();
             Update?.Invoke(deltaTime);
             
-            UpdatePixelBuffer();
+            _updatePixelBuffer();
             Raylib.BeginDrawing();
             Raylib.ClearBackground(new Color(20, 20, 20, 255));
             
@@ -293,8 +304,26 @@ public class RenderTargetViewer<T>
         _texture = Raylib.LoadTextureFromImage(image);
         Raylib.UnloadImage(image);
     }
+    
+    private void UpdatePixelBufferVector3()
+    {
+        Vector3[,] source = (Vector3[,])(object)_target.ColorBuffer;
+        int width = _target.Width;
+        int height = _target.Height;
 
-    private void UpdatePixelBuffer()
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                Vector3 value = source[x, y];
+                _pixelBuffer[y * width + x] = new Color(
+                    NormalizeToByte(value.X), NormalizeToByte(value.Y), NormalizeToByte(value.Z), (byte)255);
+            }
+        }
+    }
+
+
+    private void UpdatePixelBufferGeneric() //fallback if type cant be chosen on construction
     {
         for (int y = 0; y < _target.Height; y++)
         {
