@@ -26,6 +26,9 @@ public static class Rasterizer
                 ScreenVertex screenB = SceneTransforms.ToScreenVertex(vertexB, target.Width, target.Height);
                 ScreenVertex screenC = SceneTransforms.ToScreenVertex(vertexC, target.Width, target.Height);
 
+                float area = EdgeFunction(screenA.Position, screenB.Position, screenC.Position);
+                if (area < 0) continue; //backface culling
+                
                 int startX = (int)MathF.Floor(Min(screenA.Position.X, screenB.Position.X, screenC.Position.X));
                 int startY = (int)MathF.Floor(Min(screenA.Position.Y, screenB.Position.Y, screenC.Position.Y));
                 int endX = (int)MathF.Ceiling(Max(screenA.Position.X, screenB.Position.X, screenC.Position.X));
@@ -36,7 +39,7 @@ public static class Rasterizer
                 endX   = Math.Min(endX, target.Width);
                 endY   = Math.Min(endY, target.Height);
 
-                for (int y = startY; y < endY; y++)
+                for (int y = startY; y < endY; y++) // bounding box checks
                 {
                     for (int x = startX; x < endX; x++)
                     {
