@@ -147,7 +147,7 @@ public class RenderTargetViewer<T>
             ApplyNewDimensions();
         }
         yOffset += 55;
-
+        
         //separator
         Raylib.DrawLine(panelX + 10, yOffset, panelX + PanelWidth - 10, yOffset, Color.DarkGray);
         yOffset += 20;
@@ -167,9 +167,9 @@ public class RenderTargetViewer<T>
         Raylib.DrawLine(panelX + 10, yOffset, panelX + PanelWidth - 10, yOffset, Color.DarkGray);
         yOffset += 20;
         
-        if (DrawButton("Open Model Folder", panelX + 20, yOffset, 220, 35))
+        if (DrawButton("Open Asset Folder", panelX + 20, yOffset, 220, 35))
         {
-            lib.Directory.Open("assets/models");
+            lib.Directory.Open("assets");
         }
     }
 
