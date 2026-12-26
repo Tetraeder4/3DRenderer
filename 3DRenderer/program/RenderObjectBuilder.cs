@@ -2,7 +2,7 @@
 using Mesh = _3DRenderer.structure.Mesh;
 using Shader = Raylib_cs.Shader;
 
-namespace _3DRenderer;
+namespace _3DRenderer.program;
 
 public static class RenderObjectBuilder
 {
